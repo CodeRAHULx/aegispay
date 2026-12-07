@@ -1,0 +1,6 @@
+bin/
+*.exe
+*.log
+*.pid
+.env
+coverage.out

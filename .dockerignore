@@ -1,0 +1,8 @@
+.git
+bin
+*.exe
+*.log
+*.pid
+deploy
+README.md
+.github
