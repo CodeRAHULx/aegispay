@@ -1,0 +1,4 @@
+# Replace :80 with your domain name (e.g. aegispay.yourdomain.com) for automatic HTTPS certificates.
+:80 {
+	reverse_proxy gateway:8080
+}

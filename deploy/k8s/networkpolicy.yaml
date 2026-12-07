@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: aegispay-redis-netpol
+  namespace: aegispay
+spec:
+  podSelector:
+    matchLabels:
+      app: aegispay-redis
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: aegispay-gateway
+      ports:
+        - protocol: TCP
+          port: 6379

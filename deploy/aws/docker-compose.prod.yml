@@ -1,0 +1,47 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - gateway
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    environment:
+      PORT: "8080"
+      AEGIS_ENV: "production"
+      AEGIS_DEMO_MODE: "true"
+      REDIS_URL: "redis://redis:6379/0"
+      AEGIS_RATE_LIMIT_REQUESTS: "30"
+      AEGIS_RATE_LIMIT_WINDOW: "1m"
+      AEGIS_WORKER_COUNT: "8"
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:
+  redis_data:

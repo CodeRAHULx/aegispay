@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aegispay-config
+  namespace: aegispay
+data:
+  PORT: "8080"
+  AEGIS_ENV: "production"
+  AEGIS_DEMO_MODE: "false"
+  AEGIS_RATE_LIMIT_REQUESTS: "60"
+  AEGIS_RATE_LIMIT_WINDOW: "1m"
+  AEGIS_IDEMPOTENCY_TTL: "24h"
+  AEGIS_WORKER_COUNT: "16"
+  AEGIS_WEBHOOK_QUEUE_SIZE: "512"
+  AEGIS_SHUTDOWN_TIMEOUT: "15s"
